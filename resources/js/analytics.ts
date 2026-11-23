@@ -83,7 +83,7 @@ export function setupAnalytics(initialPage: { props: Record<string, unknown> }):
         if (!location || pageLocation === location) return;
         const referrer = pageLocation || cleanUrl(document.referrer);
         pageLocation = location;
-        pageTitle = `${seo.title} — Konsulin`;
+        pageTitle = `${seo.title} | Konsulin.id`;
         sendEvent('page_view', { page_referrer: referrer });
         window.fbq?.('track', 'PageView');
     };

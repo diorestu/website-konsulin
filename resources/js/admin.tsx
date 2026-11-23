@@ -6,7 +6,7 @@ import 'bootstrap-icons/font/bootstrap-icons.css';
 import '../css/admin.css';
 
 createInertiaApp({
-    title: title => `${title} — Admin Konsulin`,
+    title: title => `${title} | Admin Konsulin.id`,
     resolve: async name => {
         const pages = import.meta.glob<{default: ComponentType}>('./Pages/Admin/**/*.tsx');
         const page = pages[`./Pages/${name}.tsx`];

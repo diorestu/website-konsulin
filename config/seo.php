@@ -29,19 +29,19 @@ return [
     ],
     'pages' => [
         'home' => [
-            'title' => 'Konsultan Pajak & Jasa Akuntansi Terpercaya',
+            'title' => 'Konsultan Pajak & Jasa Akuntansi',
             'description' => 'Konsulin mendampingi pajak, akuntansi, laporan keuangan, dan pengelolaan usaha Anda. Kenali layanan kami di Tangerang, Bali, dan Surabaya.',
             'label' => 'Beranda',
             'related' => ['services.index', 'about', 'contact'],
         ],
         'about' => [
-            'title' => 'Tentang Kami | Tim Konsultan Pajak & Akuntansi',
+            'title' => 'Tentang Kami',
             'description' => 'Kenali Konsulin.id — Adi Putra & Partners, tim direksi, serta pendekatan kami dalam mendampingi akuntansi, perpajakan, dan pengelolaan usaha Anda.',
             'label' => 'Tentang Kami',
             'related' => ['values', 'services.index', 'contact'],
         ],
         'values' => [
-            'title' => 'Nilai Kami | Integritas dalam Pajak & Akuntansi',
+            'title' => 'Nilai Kami',
             'description' => 'Pelayanan terbaik, kolaborasi, solusi, dan integritas menjadi nilai Konsulin dalam mendampingi kebutuhan pajak, akuntansi, dan pengelolaan bisnis.',
             'label' => 'Nilai Kami',
             'related' => ['about', 'services.index', 'contact'],
@@ -59,19 +59,19 @@ return [
             'related' => ['services.index', 'about', 'contact'],
         ],
         'careers.index' => [
-            'title' => 'Karir | Lowongan Kerja Konsulin',
+            'title' => 'Karier & Lowongan Kerja',
             'description' => 'Temukan lowongan kerja yang tersedia di Konsulin, baca informasi posisi, dan ajukan lamaran melalui halaman pendaftaran.',
             'label' => 'Karir',
             'related' => ['about', 'values', 'contact'],
         ],
         'contact' => [
-            'title' => 'Hubungi Konsultan Pajak | Tangerang, Bali, Surabaya',
+            'title' => 'Kontak & Lokasi Kantor',
             'description' => 'Hubungi Konsulin untuk konsultasi pajak dan akuntansi. Temukan kontak, peta kantor Tangerang, Bali, Surabaya, dan formulir untuk kebutuhan usaha Anda.',
             'label' => 'Kontak & Lokasi Kantor',
             'related' => ['services.index', 'about', 'values'],
         ],
         'privacy' => [
-            'title' => 'Privasi Data Permintaan Konsultasi',
+            'title' => 'Kebijakan Privasi Konsultasi',
             'description' => 'Pelajari data yang dicatat, tujuan penggunaan, penyimpanan, dan persetujuan pada formulir konsultasi Konsulin sebelum mengirim kebutuhan usaha Anda.',
             'label' => 'Privasi Konsultasi',
             'related' => ['contact', 'about', 'services.index'],

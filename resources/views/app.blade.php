@@ -3,7 +3,7 @@
 <head>
     @php($seo = $page['props']['seo'])
     <meta charset="utf-8">
-    <title data-inertia="">{{ $seo['title'] }} — Konsulin</title>
+    <title data-inertia="">{{ $seo['title'] }} | Konsulin.id</title>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="description" data-inertia="description" content="{{ $seo['description'] }}">
     <meta name="robots" data-inertia="robots" content="{{ $seo['robots'] }}">
@@ -15,10 +15,10 @@
     @endif
     <script type="application/ld+json">@json(\App\Support\PageSeo::organization())</script>
     <link rel="canonical" data-inertia="canonical" href="{{ $seo['canonical'] }}">
-    <meta property="og:title" data-inertia="og:title" content="{{ $seo['title'] }} — Konsulin">
+    <meta property="og:title" data-inertia="og:title" content="{{ $seo['title'] }} | Konsulin.id">
     <meta property="og:description" data-inertia="og:description" content="{{ $seo['description'] }}">
     <meta property="og:url" data-inertia="og:url" content="{{ $seo['canonical'] }}">
-    <meta name="twitter:title" data-inertia="twitter:title" content="{{ $seo['title'] }} — Konsulin">
+    <meta name="twitter:title" data-inertia="twitter:title" content="{{ $seo['title'] }} | Konsulin.id">
     <meta name="twitter:description" data-inertia="twitter:description" content="{{ $seo['description'] }}">
     <script type="application/ld+json" data-inertia="breadcrumbs">@json($seo['schema'])</script>
     <meta name="theme-color" content="#14213d">

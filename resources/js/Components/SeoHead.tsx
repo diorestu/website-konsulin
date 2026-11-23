@@ -24,7 +24,7 @@ export default function SeoHead() {
         <meta name="description" head-key="description" content={seo.description} />
         <meta name="robots" head-key="robots" content={seo.robots} />
         <link rel="canonical" head-key="canonical" href={seo.canonical} />
-        <meta property="og:title" head-key="og:title" content={`${seo.title} — Konsulin`} />
+        <meta property="og:title" head-key="og:title" content={`${seo.title} | Konsulin.id`} />
         <meta property="og:description" head-key="og:description" content={seo.description} />
         <meta property="og:url" head-key="og:url" content={seo.canonical} />
         <meta property="og:image" head-key="og:image" content={seo.image} />
@@ -33,7 +33,7 @@ export default function SeoHead() {
         <meta property="og:image:width" head-key="og:image:width" content={String(seo.imageWidth)} />
         <meta property="og:image:height" head-key="og:image:height" content={String(seo.imageHeight)} />
         <meta property="og:image:alt" head-key="og:image:alt" content={seo.imageAlt} />
-        <meta name="twitter:title" head-key="twitter:title" content={`${seo.title} — Konsulin`} />
+        <meta name="twitter:title" head-key="twitter:title" content={`${seo.title} | Konsulin.id`} />
         <meta name="twitter:description" head-key="twitter:description" content={seo.description} />
         <meta name="twitter:image" head-key="twitter:image" content={seo.image} />
         <script type="application/ld+json" head-key="breadcrumbs" dangerouslySetInnerHTML={{ __html: JSON.stringify(seo.schema).replace(/</g, '\\u003c') }} />

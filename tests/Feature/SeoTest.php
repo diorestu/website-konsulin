@@ -99,7 +99,7 @@ class SeoTest extends TestCase
         $this->get('/our-value', ['X-Inertia' => 'true', 'X-Requested-With' => 'XMLHttpRequest', 'X-Inertia-Version' => Inertia::getVersion()])
             ->assertOk()
             ->assertJsonPath('component', 'Values')
-            ->assertJsonPath('props.seo.title', 'Nilai Kami | Integritas dalam Pajak & Akuntansi')
+            ->assertJsonPath('props.seo.title', 'Nilai Kami')
             ->assertJsonPath('props.seo.canonical', 'https://konsulin.test/our-value');
     }
 

@@ -12,7 +12,7 @@ import '@fontsource/poppins/latin-700.css';
 import '@fontsource/poppins/latin-800.css';
 
 createInertiaApp({
-    title: (title) => `${title} — Konsulin`,
+    title: (title) => `${title} | Konsulin.id`,
     resolve: async (name) => {
         const pages = import.meta.glob<{ default: ComponentType }>('./Pages/**/*.tsx');
         const page = pages[`./Pages/${name}.tsx`];

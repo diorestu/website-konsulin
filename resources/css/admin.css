@@ -64,3 +64,11 @@ textarea.form-control { min-height: 110px; }
 .article-prose blockquote { border-left: 3px solid #8ca1b8; padding-left: 20px; color: #495057; }
 .article-prose pre { background: #f3f5f8; padding: 16px; overflow-x: auto; }
 .article-prose h2 { font-size: 24px; } .article-prose h3 { font-size: 20px; }
+.article-editor-options input[type="number"] { width: 84px; min-width: 0; }
+.article-editor .tiptap { overflow-x: auto; }
+.article-editor .tiptap table { border-collapse: collapse; table-layout: fixed; width: 100%; margin-block: 16px; }
+.article-editor .tiptap :is(th, td) { position: relative; min-width: 80px; border: 1px solid #aab7c4; padding: 10px 12px; vertical-align: top; }
+.article-editor .tiptap th { background: #edf3fa; font-weight: 600; }
+.article-editor .tiptap :is(th, td) > p { margin: 0; }
+.article-editor .tiptap .selectedCell::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: #247a9a26; }
+.article-editor .tiptap img.ProseMirror-selectednode { outline: 3px solid #247a9a; outline-offset: 3px; }

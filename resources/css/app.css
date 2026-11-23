@@ -558,3 +558,7 @@ h1 span { color: var(--color-accent); }
 .article-prose img { max-width: 100%; height: auto; border-radius: var(--radius-md); }
 .article-prose blockquote { padding-left: var(--space-lg); border-left: 3px solid var(--color-rule); color: var(--color-muted); }
 .article-prose pre { background: var(--color-paper-2); padding: var(--space-lg); overflow-x: auto; }
+.article-prose table { display: block; width: 100%; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin-block: var(--space-lg); font-size: 1rem; }
+.article-prose :is(th, td) { min-width: 7rem; border: 1px solid var(--color-field-border); padding: 12px 16px; vertical-align: top; text-align: start; }
+.article-prose th { background: var(--color-paper-2); font-weight: 700; }
+.article-prose :is(th, td) p { text-align: start; margin: 0; }

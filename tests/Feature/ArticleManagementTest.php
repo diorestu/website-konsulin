@@ -58,6 +58,30 @@ class ArticleManagementTest extends TestCase
         $this->assertSame($html, Article::firstOrFail()->content);
     }
 
+    public function test_tables_and_inline_images_survive_save_edit_and_publication_without_unsafe_attributes(): void
+    {
+        $this->withoutVite();
+        $this->actingAs(User::factory()->create(['is_admin' => true]));
+        $content = '<table><tbody><tr><th colspan="2" onclick="alert(1)"><p>Ringkasan pajak</p></th></tr><tr><td rowspan="2"><p>PPN</p></td><td><p>100.000</p></td></tr><tr><td><p>200.000</p></td></tr></tbody></table><p>Penjelasan tabel.</p><img src="/storage/articles/example.webp" alt="Dokumen pendukung" onerror="alert(1)">';
+
+        $this->post('/admin/articles', $this->payload(['content' => $content, 'status' => 'published']))
+            ->assertSessionHasNoErrors();
+        $article = Article::firstOrFail();
+        foreach (['<table>', '<tbody>', '<th colspan="2">', '<td rowspan="2">', '100.000', '/storage/articles/example.webp', 'Dokumen pendukung'] as $expected) {
+            $this->assertStringContainsString($expected, $article->content);
+        }
+        $this->assertStringNotContainsString('onclick', $article->content);
+        $this->assertStringNotContainsString('onerror', $article->content);
+
+        $this->get('/admin/articles/'.$article->id.'/edit')->assertOk()
+            ->assertInertia(fn (Assert $page) => $page->where('article.content', $article->content));
+        $this->put('/admin/articles/'.$article->id, $this->payload(['content' => $article->content, 'status' => 'published']))
+            ->assertSessionHasNoErrors();
+        $this->assertSame($article->content, $article->fresh()->content);
+        $this->get('/blog/'.$article->slug)->assertOk()
+            ->assertInertia(fn (Assert $page) => $page->where('article.content', $article->content));
+    }
+
     public function test_rich_text_is_sanitized_without_losing_supported_formatting(): void
     {
         $this->actingAs(User::factory()->create(['is_admin' => true]))->post('/admin/articles', $this->payload([
