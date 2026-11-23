@@ -35,6 +35,14 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" data-inertia="twitter:image" content="{{ $seo['image'] }}">
     <meta name="twitter:image:alt" content="Konsulin.id — Adi Putra &amp; Partners">
+    @if ($seo['analyticsId'] && $seo['tagManagerId'])
+        <script async src="https://www.googletagmanager.com/gtm.js?id={{ $seo['analyticsId'] }}"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+        </script>
+    @endif
     @if ($seo['tagManagerId'])
         <script>
             (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
