@@ -33,6 +33,7 @@ Route::get('/our-value', fn () => Inertia::render('Values'))->name('values');
 Route::get('/layanan', fn () => Inertia::render('Services', [
     'services' => PublicContent::services(),
 ]))->name('services.index');
+Route::get('/kalender-pajak', fn () => Inertia::render('TaxCalendar'))->name('tax-calendar');
 Route::get('/layanan/{service}', [ServiceController::class, 'show'])->name('services.show');
 Route::get('/blog', [ArticleController::class, 'index'])->name('blog');
 Route::get('/blog/{slug}', [ArticleController::class, 'show'])->name('blog.show');
