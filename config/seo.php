@@ -52,6 +52,12 @@ return [
             'label' => 'Layanan Pajak & Akuntansi',
             'related' => ['about', 'values', 'contact'],
         ],
+        'tax-calendar' => [
+            'title' => 'Kalender Pajak & Tenggat SPT Bulanan',
+            'description' => 'Lihat pengingat rutin tenggat pembayaran dan pelaporan pajak bulanan. Periksa kembali jadwal resmi DJP untuk ketentuan terbaru.',
+            'label' => 'Kalender Pajak',
+            'related' => ['services.index', 'blog', 'contact'],
+        ],
         'blog' => [
             'title' => 'Blog Pajak, Akuntansi & Pengelolaan Usaha',
             'description' => 'Baca artikel Konsulin tentang pajak, akuntansi, dan pengelolaan usaha untuk memahami kebutuhan bisnis Anda.',

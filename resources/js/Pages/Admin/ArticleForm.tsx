@@ -1,10 +1,11 @@
 import { Link, useForm } from '@inertiajs/react';
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, type FormEvent } from 'react';
 import AdminLayout from '../../Components/Admin/AdminLayout';
 import FormField from '../../Components/Admin/FormField';
-import ArticleEditor from '../../Components/Admin/ArticleEditor';
 import ImageDropzone from '../../Components/Admin/ImageDropzone';
 import { articleFormData, articleSlug, type ArticleData, type ArticleItem } from '../../articleForm';
+
+const ArticleEditor = lazy(() => import('../../Components/Admin/ArticleEditor'));
 
 export default function ArticleForm({ article }: { article: ArticleItem | null }) {
     return <ArticleFormFields key={article?.id ?? 'new'} article={article} />;
@@ -74,7 +75,7 @@ function ArticleFormFields({ article }: { article: ArticleItem | null }) {
                             <FormField label="Judul artikel" required value={form.data.title} onChange={title => form.setData(data => ({ ...data, title, slug: !article && !slugEdited ? articleSlug(title) : data.slug }))} error={form.errors.title} />
                             <FormField label="Slug / URL" required readOnly={Boolean(article)} value={form.data.slug} onChange={slug => { setSlugEdited(Boolean(slug)); form.setData('slug', slug); }} error={form.errors.slug} hint={article ? 'URL dipertahankan agar tautan artikel tetap berfungsi.' : 'Dibuat dari judul. Setelah diubah manual, URL tidak mengikuti perubahan judul.'} />
                             <FormField label="Ringkasan" multiline required value={form.data.excerpt} onChange={value => form.setData('excerpt', value)} error={form.errors.excerpt} hint="Ditampilkan pada daftar Blog. Maksimal 1.000 karakter." />
-                            <ArticleEditor value={form.data.content} onChange={value => form.setData('content', value)} error={form.errors.content} onBusyChange={setBusy} disabled={form.processing} />
+                            <Suspense fallback={<p className="text-secondary" role="status">Memuat editor artikel…</p>}><ArticleEditor value={form.data.content} onChange={value => form.setData('content', value)} error={form.errors.content} onBusyChange={setBusy} disabled={form.processing} /></Suspense>
                         </div></section>
                         <section className="card"><div className="card-header"><h2 className="card-title">Metadata SEO</h2></div><div className="card-body">
                             <FormField label="Judul SEO" value={form.data.seo_title} onChange={value => form.setData('seo_title', value)} error={form.errors.seo_title} hint="Opsional. Jika kosong, menggunakan judul artikel." />
